@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Sparklea — Handpicked Luxury Jewelry</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --blush:#FBF3EF;
+    --cream:#F6ECE1;
+    --rose:#A8455F;
+    --rose-dark:#5F2036;
+    --gold:#C9A34E;
+    --gold-soft:#E8D5A8;
+    --plum:#241019;
+    --card:#FFFFFF;
+  }
+  body{
+    background-color:var(--blush);
+    color:var(--plum);
+    font-family:'Jost', sans-serif;
+    position:relative;
+    min-height: 100vh;
+  }
+  .font-display{ font-family:'Cormorant Garamond', serif; }
+
+  /* TWINKLE FIELD WITH PARALLAX (optimized to 85% as per your fix) */
+  .sparkle-field{
+    position:absolute;
+    inset:0;
+    height:85%;
+    width:100%;
+    pointer-events:none;
+    background-image:
+      radial-gradient(1.5px 1.5px at 10% 20%, var(--gold) 40%, transparent 41%),
+      radial-gradient(1.5px 1.5px at 80% 15%, var(--gold) 40%, transparent 41%),
+      radial-gradient(1px 1px at 60% 40%, var(--gold) 40%, transparent 41%),
+      radial-gradient(1.5px 1.5px at 30% 70%, var(--gold) 40%, transparent 41%),
+      radial-gradient(1px 1px at 90% 65%, var(--gold) 40%, transparent 41%),
+      radial-gradient(1.5px 1.5px at 45% 85%, var(--gold) 40%, transparent 41%),
+      radial-gradient(1px 1px at 20% 92%, var(--gold) 40%, transparent 41%),
+      radial-gradient(1.5px 1.5px at 68% 8%, var(--gold) 40%, transparent 41%);
+    opacity:.35;
+    animation: twinkle 4.5s ease-in-out infinite;
+    will-change: transform;
+  }
+  @keyframes twinkle{
+    0%,100%{ opacity:.2; }
+    50%{ opacity:.55; }
+  }
+
+  /* gentle sway for hero element */
+  .hero-motif-sway{
+    animation: gentle-sway 4s ease-in-out infinite;
+  }
+  @keyframes gentle-sway{
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-6px) rotate(0.5deg); }
+  }
+
+  .display-bar{
+    height:3px;
+    background: linear-gradient(90deg, transparent, var(--gold) 15%, var(--gold) 85%, transparent);
+    border-radius:2px;
+  }
+
+  .hairline{
+    height:1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  /* ---- product card: premium luxury display card backing ---- */
+  .card{
+    background: var(--card);
+    border: 1px solid rgba(201,163,78,0.15);
+    box-shadow: 0 4px 20px -10px rgba(43,22,32,0.06);
+    transition: transform .4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow .4s cubic-bezier(0.16, 1, 0.3, 1);
+    position:relative;
+  }
+  .card:hover{
+    transform: translateY(-8px);
+    box-shadow: 0 30px 45px -15px rgba(95,32,54,0.18), 0 0 20px 2px rgba(201,163,78,0.12);
+  }
+  .card::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    border-radius:inherit;
+    background: radial-gradient(circle at 50% -10%, rgba(201,163,78,0.12), transparent 70%);
+    pointer-events:none;
+  }
+  .pin{
+    position:absolute;
+    top:-7px;
+    left:50%;
+    transform:translateX(-50%);
+    width:14px;
+    height:14px;
+    border-radius:50%;
+    background: radial-gradient(circle at 35% 30%, #F3E2B8, var(--gold) 70%);
+    box-shadow: 0 2px 4px rgba(43,22,32,0.25);
+    z-index:2;
+  }
+  .thread{
+    width:2px;
+    height:22px;
+    background: var(--gold);
+    margin:0 auto;
+  }
+  .photo-frame{
+    position:relative;
+    width:100%;
+    aspect-ratio:1/1;
+    border-radius:14px;
+    overflow:hidden;
+    border:1px solid rgba(201,163,78,0.3);
+    box-shadow: inset 0 0 0 4px rgba(255,255,255,0.8);
+    background: linear-gradient(135deg, #fff 0%, #FAF6F0 100%);
+  }
+  .photo-frame img{
+    width:100%; height:100%; object-fit:cover;
+    display:block;
+    opacity:0;
+    transition: opacity .5s ease, transform .6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .photo-frame img.loaded{ opacity:1; }
+  .card:hover .photo-frame img.loaded{ transform: scale(1.08); }
+  
+  .photo-frame.skeleton{
+    background: linear-gradient(100deg, #f1e4da 30%, #f8efe6 50%, #f1e4da 70%);
+    background-size: 200% 100%;
+    animation: shimmer 1.6s ease-in-out infinite;
+  }
+  @keyframes shimmer{
+    0%{ background-position: 200% 0; }
+    100%{ background-position: -200% 0; }
+  }
+  .photo-frame .fallback-icon{
+    position:absolute; inset:0;
+    display:flex; align-items:center; justify-content:center;
+    transition: transform 0.4s ease;
+  }
+  .card:hover .fallback-icon {
+    transform: scale(1.08) rotate(2deg);
+  }
+
+  .new-badge{
+    position:absolute;
+    top:12px; right:-6px;
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:12px;
+    letter-spacing:.05em;
+    color:#fff;
+    background: var(--rose);
+    padding:3px 12px;
+    border-radius:2px 0 0 2px;
+    box-shadow: -2px 2px 8px rgba(95,32,54,0.25);
+    z-index:3;
+  }
+
+  .badge{
+    border:1px solid rgba(201,163,78,0.35);
+    color:var(--rose-dark);
+    background:rgba(255,255,255,0.6);
+    backdrop-filter: blur(4px);
+  }
+
+  /* luxury category filter chips */
+  .chip{
+    font-size:13px;
+    letter-spacing:.03em;
+    padding:10px 22px;
+    border-radius:999px;
+    border:1px solid rgba(201,163,78,0.3);
+    color:var(--plum);
+    background:rgba(255,255,255,0.7);
+    backdrop-filter: blur(4px);
+    transition: all .3s cubic-bezier(0.16, 1, 0.3, 1);
+    white-space:nowrap;
+  }
+  .chip:hover{ 
+    transform: translateY(-2px); 
+    border-color: var(--rose);
+    box-shadow: 0 4px 12px rgba(168,69,95,0.1);
+  }
+  .chip.active{
+    background: var(--rose-dark);
+    color:#fff;
+    border-color: var(--rose-dark);
+    box-shadow: 0 4px 14px rgba(95,32,54,0.25);
+  }
+
+  /* scroll reveal */
+  .reveal{
+    opacity:0;
+    transform: translateY(22px);
+    transition: opacity .7s cubic-bezier(0.16, 1, 0.3, 1), transform .7s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .reveal.reveal-in{
+    opacity:1;
+    transform: translateY(0);
+  }
+
+  /* filtering transition */
+  .product-card{
+    transition: opacity .35s ease, transform .35s ease;
+  }
+  .product-card.filtered-out{
+    opacity:0;
+    transform: scale(.92);
+    pointer-events:none;
+    position:absolute;
+    visibility:hidden;
+  }
+
+  .whatsapp-btn {
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(37,211,102,0.2);
+  }
+  .whatsapp-btn:hover {
+    transform: translateY(-1px) scale(1.02);
+    box-shadow: 0 6px 16px rgba(37,211,102,0.35);
+  }
+
+  .whatsapp-float{
+    box-shadow: 0 10px 25px -8px rgba(37,211,102,0.55);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+  .whatsapp-float:hover{
+    transform: scale(1.08);
+  }
+
+  .step-num{
+    font-family:'Cormorant Garamond', serif;
+    color:transparent;
+    -webkit-text-stroke: 1.5px var(--gold);
+    opacity: 0.7;
+  }
+
+  #mobile-menu{ transition: max-height .3s ease, opacity .25s ease; }
+
+  @media (prefers-reduced-motion: reduce){
+    .hero-motif-sway, .sparkle-field, .card, .photo-frame img, .reveal{ animation: none !important; transition: none !important; }
+    .reveal{ opacity:1; transform:none; }
+  }
+</style>
+</head>
+<body class="antialiased overflow-x-hidden">
+  <div class="sparkle-field" id="sparkle-field"></div>
+
+  <!-- NAV -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-[var(--blush)]/80 border-b border-[rgba(201,163,78,0.15)] transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <span class="font-display text-2xl font-semibold tracking-wider" style="color:var(--rose-dark)">The Sparklea</span>
+      <nav class="hidden sm:flex items-center gap-10 text-xs uppercase font-medium tracking-[0.2em]">
+        <a href="#collection" class="hover:text-[var(--rose)] transition-colors duration-300 relative after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[1px] after:bg-[var(--rose)] hover:after:w-full after:transition-all">Collection</a>
+        <a href="#how" class="hover:text-[var(--rose)] transition-colors duration-300 relative after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[1px] after:bg-[var(--rose)] hover:after:w-full after:transition-all">How it Works</a>
+        <a href="#about" class="hover:text-[var(--rose)] transition-colors duration-300 relative after:content-[''] after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[1px] after:bg-[var(--rose)] hover:after:w-full after:transition-all">About</a>
+      </nav>
+      <button id="menu-toggle" class="sm:hidden w-9 h-9 flex flex-col items-center justify-center gap-1.5" aria-label="Toggle menu">
+        <span class="block w-6 h-[1.5px] bg-[var(--plum)]"></span>
+        <span class="block w-6 h-[1.5px] bg-[var(--plum)]"></span>
+        <span class="block w-6 h-[1.5px] bg-[var(--plum)]"></span>
+      </button>
+    </div>
+    <div id="mobile-menu" class="sm:hidden max-h-0 overflow-hidden opacity-0 px-6 bg-[var(--blush)]/95 backdrop-blur-md">
+      <div class="flex flex-col gap-4 pb-5 text-xs uppercase tracking-widest font-medium pt-2">
+        <a href="#collection" class="hover:text-[var(--rose)] transition">Collection</a>
+        <a href="#how" class="hover:text-[var(--rose)] transition">How it Works</a>
+        <a href="#about" class="hover:text-[var(--rose)] transition">About</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- LUXURY HERO SECTION -->
+  <section class="relative max-w-6xl mx-auto px-6 pt-16 pb-20 grid md:grid-cols-2 gap-12 items-center">
+    <div class="relative z-10">
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[var(--gold)]/30 bg-white/40 backdrop-blur-sm mb-4">
+        <span class="w-1.5 h-1.5 rounded-full bg-[var(--gold)] animate-pulse"></span>
+        <p class="uppercase text-[10px] tracking-[0.25em] font-medium text-[var(--plum)]/80">Premium Handpicked Designs</p>
+      </div>
+      <h1 class="font-display text-5xl sm:text-6xl md:text-7xl font-light leading-[1.05] tracking-tight" style="color:var(--plum)">
+        Small details.<br>
+        <span style="color:var(--rose)" class="italic font-normal">Loud sparkle.</span>
+      </h1>
+      <p class="mt-6 text-sm sm:text-base leading-relaxed max-w-md text-[var(--plum)]/75 font-light">
+        Every piece on The Sparklea — from delicate rings to traditional jhumkas — is handpicked 
+        and curated straight from Lahore. No middlemen markup, just timeless luxury you'd love to wear yourself.
+      </p>
+      <div class="mt-8 flex flex-wrap items-center gap-5">
+        <a href="#collection" class="px-8 py-3.5 rounded-full text-xs font-medium uppercase tracking-[0.15em] text-white transition-all duration-300 hover:opacity-95 shadow-md shadow-[var(--rose-dark)]/10 hover:shadow-lg hover:shadow-[var(--rose-dark)]/20" style="background-color:var(--rose-dark)">
+          Explore Collection
+        </a>
+        <a href="https://instagram.com/spar.klea14" target="_blank" rel="noopener" class="text-xs font-semibold lowercase tracking-[0.15em] underline underline-offset-4 hover:text-[var(--rose)] transition-colors">
+          @spar.klea14
+        </a>
+      </div>
+      <div class="mt-10 flex flex-wrap gap-2 text-[11px] font-medium tracking-wider">
+        <span class="badge rounded-full px-4 py-2 shadow-sm">Premium Sourcing</span>
+        <span class="badge rounded-full px-4 py-2 shadow-sm">Lahore-Based Brand</span>
+        <span class="badge rounded-full px-4 py-2 shadow-sm">Cash on Delivery/Online Payment</span>
+        <span class="badge rounded-full px-4 py-2 shadow-sm">Shipping throughout Pakistan</span>
+      </div>
+    </div>
+
+    <!-- LUXURY HERO VISUAL ASSET LAYOUT -->
+    <div class="relative flex justify-center items-center p-4 hero-motif-sway">
+      <!-- Background elegant circle wireframe -->
+      <div class="absolute w-72 h-72 rounded-full border border-[var(--gold)]/20 pointer-events-none"></div>
+      <div class="absolute w-80 h-80 rounded-full border border-[var(--rose)]/5 pointer-events-none scale-110"></div>
+      
+      <!-- Luxury Visual Frame mimicking a display -->
+      <div class="relative w-64 h-80 bg-white rounded-3xl p-6 border border-[var(--gold)]/30 shadow-xl shadow-[var(--rose-dark)]/5 flex flex-col justify-between items-center overflow-hidden">
+        <div class="w-full flex justify-between items-center border-b border-[var(--cream)] pb-3">
+          <span class="text-[10px] uppercase tracking-widest font-medium opacity-40">Est. 2026</span>
+          <span class="font-display italic text-sm text-[var(--gold)]">The Sparklea</span>
+        </div>
+        
+        <!-- Center Aesthetic SVG Showcase -->
+        <svg width="120" height="150" viewBox="0 0 120 150" class="overflow-visible opacity-90">
+          <path d="M20,30 C20,110 100,110 100,30" fill="none" stroke="var(--gold)" stroke-width="1.5" stroke-linecap="round"/>
+          <circle cx="60" cy="85" r="14" fill="none" stroke="var(--gold)" stroke-width="2"/>
+          <circle cx="60" cy="85" r="6" fill="var(--rose)"/>
+          <!-- Little hanging diamonds -->
+          <polygon points="60,105 55,115 60,125 65,115" fill="var(--rose-dark)"/>
+          <circle cx="20" cy="30" r="3" fill="var(--gold)"/>
+          <circle cx="100" cy="30" r="3" fill="var(--gold)"/>
+        </svg>
+
+        <div class="w-full text-center">
+          <p class="font-display italic text-lg text-[var(--rose-dark)]">Curated Elegance</p>
+          <div class="w-8 h-[1px] bg-[var(--gold)] mx-auto mt-1"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="display-bar max-w-xs mx-auto"></div>
+
+  <!-- COLLECTION -->
+  <section id="collection" class="max-w-6xl mx-auto px-6 py-20">
+    <div class="mb-14 text-center">
+      <p class="uppercase text-[11px] tracking-[0.3em] font-medium" style="color:var(--gold)">The Collection</p>
+      <h2 class="font-display text-4xl sm:text-5xl mt-3 font-medium tracking-tight" style="color:var(--plum)">Pick a piece, message us the rest</h2>
+      <p class="mt-4 text-xs sm:text-sm text-[var(--plum)]/60 max-w-md mx-auto font-light leading-relaxed">Tap "Order on WhatsApp" under any piece — we'll seamlessly confirm your size, stock availability, and delivery details in chat.</p>
+    </div>
+
+    <!-- elegant category filter row -->
+    <div class="flex flex-wrap justify-center gap-3 mb-16" id="chip-row"></div>
+
+    <!-- Product Grid -->
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 relative" id="product-grid">
+      <!-- Cards dynamically rendered by JS -->
+    </div>
+  </section>
+
+  <div class="hairline max-w-6xl mx-auto"></div>
+
+  <!-- HOW IT WORKS -->
+  <section id="how" class="py-24" style="background-color:var(--cream)">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="mb-16 text-center">
+        <p class="uppercase text-[11px] tracking-[0.3em] font-medium" style="color:var(--gold)">How it Works</p>
+        <h2 class="font-display text-4xl font-medium tracking-tight mt-3" style="color:var(--plum)">Three messages to your doorstep</h2>
+      </div>
+      <div class="grid sm:grid-cols-3 gap-12">
+        <div class="text-center reveal bg-white/40 p-8 rounded-2xl border border-white/40 backdrop-blur-sm shadow-sm">
+          <div class="step-num text-6xl font-light">01</div>
+          <h3 class="font-display text-2xl mt-4 font-medium" style="color:var(--plum)">Browse</h3>
+          <p class="text-xs sm:text-sm mt-3 text-[var(--plum)]/65 leading-relaxed font-light">Scroll our master collection above and secure the layout that aligns with your aura.</p>
+        </div>
+        <div class="text-center reveal bg-white/40 p-8 rounded-2xl border border-white/40 backdrop-blur-sm shadow-sm">
+          <div class="step-num text-6xl font-light">02</div>
+          <h3 class="font-display text-2xl mt-4 font-medium" style="color:var(--plum)">Message</h3>
+          <p class="text-xs sm:text-sm mt-3 text-[var(--plum)]/65 leading-relaxed font-light">Tap the premium WhatsApp gateway — your selection name is pre-filled automatically.</p>
+        </div>
+        <div class="text-center reveal bg-white/40 p-8 rounded-2xl border border-white/40 backdrop-blur-sm shadow-sm">
+          <div class="step-num text-6xl font-light">03</div>
+          <h3 class="font-display text-2xl mt-4 font-medium" style="color:var(--plum)">Receive</h3>
+          <p class="text-xs sm:text-sm mt-3 text-[var(--plum)]/65 leading-relaxed font-light">We instantly cross-check stock, curate premium packaging, and dispatch straight via COD.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="max-w-3xl mx-auto px-6 py-24 text-center reveal">
+    <p class="uppercase text-[11px] tracking-[0.3em] font-medium" style="color:var(--gold)">Why Sparklea</p>
+    <h2 class="font-display text-3xl sm:text-4xl font-medium tracking-tight mt-3" style="color:var(--plum)">Run by one person, packed with care</h2>
+    <p class="mt-5 text-xs sm:text-sm leading-relaxed text-[var(--plum)]/70 max-w-xl mx-auto font-light">
+      Sparklea is an exclusive one-woman studio — from meticulous sourcing, custom luxury packaging design, 
+      to responding to your direct queries, everything is managed in-house. Expect real answers, authentic product transparency, and premium attention.
+    </p>
+  </section>
+
+  <!-- ORDER / FOOTER CTA -->
+  <section id="order" class="max-w-4xl mx-auto px-6 pb-12 text-center">
+    <div class="relative rounded-3xl px-8 py-14 overflow-hidden reveal shadow-xl shadow-[var(--rose-dark)]/10" style="background-color:var(--rose-dark)">
+      <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(1.5px 1.5px at 15% 25%, var(--gold-soft) 45%, transparent), radial-gradient(1.5px 1.5px at 85% 20%, var(--gold-soft) 45%, transparent), radial-gradient(1px 1px at 50% 75%, var(--gold-soft) 45%, transparent);"></div>
+      <div class="relative z-10">
+        <h2 class="font-display text-3xl sm:text-4xl text-white font-light tracking-wide">Found your perfect piece?</h2>
+        <p class="text-white/70 mt-3 text-xs sm:text-sm font-light max-w-md mx-auto">Simply forward us the design archetype title and our concierge system will handle the rest.</p>
+        <a href="https://wa.me/923095830302?text=Hi%20Sparklea!%20I%27d%20like%20to%20place%20an%20order."
+           target="_blank" rel="noopener"
+           class="whatsapp-btn inline-flex items-center gap-2.5 mt-7 px-8 py-3.5 rounded-full text-xs font-semibold uppercase tracking-widest text-white"
+           style="background-color:#25D366">
+          Connect on WhatsApp
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-[rgba(201,163,78,0.15)] py-6 text-center text-xs text-[var(--plum)]/50 tracking-wider font-light">
+    <div class="flex items-center justify-center gap-2">
+      <span>The Sparklea · Lahore, Pakistan</span>
+      <span>·</span>
+      <a href="https://instagram.com/spar.klea14" target="_blank" rel="noopener" class="underline underline-offset-2 hover:text-[var(--rose)] transition-colors">@spar.klea14</a>
+    </div>
+  </footer>
+
+  <!-- Fixed Luxury Floating WhatsApp Badge -->
+  <a href="https://wa.me/923095830302?text=Hi%20Sparklea!"
+     target="_blank" rel="noopener"
+     class="whatsapp-float fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110 active:scale-95"
+     style="background-color:#25D366" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 32 32" width="26" height="26" fill="white"><path d="M16.001 3C9.373 3 4 8.373 4 15c0 2.386.688 4.612 1.876 6.49L4 29l7.71-1.84A11.94 11.94 0 0 0 16 27c6.627 0 12-5.373 12-12S22.628 3 16.001 3zm0 21.6a9.55 9.55 0 0 1-4.86-1.33l-.35-.2-4.57 1.09 1.12-4.45-.23-.36A9.56 9.56 0 1 1 25.56 15c0 5.3-4.3 9.6-9.56 9.6zm5.28-7.17c-.29-.14-1.7-.84-1.96-.94-.26-.1-.45-.14-.64.14-.19.29-.74.94-.9 1.13-.17.19-.33.22-.62.07-.29-.14-1.21-.45-2.3-1.42-.85-.76-1.42-1.7-1.59-1.99-.17-.29-.02-.44.12-.58.13-.13.29-.33.43-.5.14-.17.19-.29.29-.48.1-.19.05-.36-.02-.5-.07-.14-.64-1.55-.88-2.12-.23-.55-.47-.48-.64-.49h-.55c-.19 0-.5.07-.76.36-.26.29-1 1-1 2.42 0 1.42 1.03 2.8 1.17 3 .14.19 2.03 3.1 4.92 4.35.69.3 1.22.48 1.64.61.69.22 1.31.19 1.81.11.55-.08 1.7-.7 1.94-1.37.24-.67.24-1.24.17-1.37-.07-.12-.26-.19-.55-.33z"/></svg>
+  </a>
+
+<script>
+  const WHATSAPP_NUMBER = "923095830302";
+  const CATEGORIES = ["All", "Earrings", "Rings", "Necklaces", "Bracelets", "Jewelry Sets"];
+
+  const PRODUCTS = [
+    { name:"Gold Hoop Earrings",          price:"PKR 799",  category:"Earrings",   tone:"gold",    img:null },
+    { name:"Twisted Gold Hoops",          price:"PKR 850",  category:"Earrings",   tone:"gold",    img:null },
+    { name:"Kundan Chandelier Earrings",  price:"PKR 1,600",category:"Earrings",   tone:"gold",    img:null, badge:"New" },
+    { name:"Polki Jhumka Earrings",       price:"PKR 1,400",category:"Earrings",   tone:"gold",    img:null, badge:"Best Seller" },
+
+    { name:"Solitaire Crystal Ring",      price:"PKR 650",  category:"Rings",      tone:"crystal", img:null },
+    { name:"Minimalist Stackable Ring",   price:"PKR 450",  category:"Rings",      tone:"gold",    img:null },
+    { name:"Vintage Floral Ring",         price:"PKR 890",  category:"Rings",      tone:"silver",  img:null, badge:"New" },
+    { name:"Classic Pearl Ring",          price:"PKR 750",  category:"Rings",      tone:"pearl",   img:null },
+
+    { name:"Delicate Layered Pendant",    price:"PKR 1,200",category:"Necklaces",  tone:"gold",    img:null },
+    { name:"Baroque Pearl Choker",        price:"PKR 1,450",category:"Necklaces",  tone:"pearl",   img:null },
+    { name:"Silver Moon Pendant",         price:"PKR 950",  category:"Necklaces",  tone:"silver",  img:null },
+    { name:"Emerald Drop Necklace",       price:"PKR 1,850",category:"Necklaces",  tone:"rose",    img:null, badge:"Premium" },
+
+    { name:"Elegant Chain Bracelet",      price:"PKR 750",  category:"Bracelets",  tone:"gold",    img:null },
+    { name:"Dainty Pearl Bangle",         price:"PKR 980",  category:"Bracelets",  tone:"pearl",   img:null },
+    { name:"Cubic Zirconia Tennis Cuff",  price:"PKR 1,350",category:"Bracelets",  tone:"crystal", img:null, badge:"New" },
+
+    { name:"Bridal Kundan Set",           price:"PKR 3,500",category:"Jewelry Sets",tone:"gold",   img:null },
+    { name:"Minimal Pearl Set",           price:"PKR 2,200",category:"Jewelry Sets",tone:"pearl",  img:null, badge:"New" }
+  ];
+
+  const TONE_COLORS = {
+    gold: "#C9A34E",
+    pearl: "#EDE3DA",
+    crystal: "#B9D4E0",
+    rose: "#C48793",
+    silver: "#C7CDD1",
+  };
+
+  function jewelryIconSVG(category, tone){
+    const c = TONE_COLORS[tone] || "#A8455F";
+    
+    if(category === "Rings") {
+      return `
+        <svg width="56" height="70" viewBox="0 0 56 70">
+          <circle cx="28" cy="42" r="15" fill="none" stroke="var(--gold)" stroke-width="2"/>
+          <polygon points="28,16 21,25 35,25" fill="${c}" stroke="var(--rose-dark)" stroke-width="0.8" />
+        </svg>`;
+    } else if(category === "Necklaces" || category === "Jewelry Sets") {
+      return `
+        <svg width="56" height="70" viewBox="0 0 56 70">
+          <path d="M14 18 C 14 44, 42 44, 42 18" fill="none" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="28" cy="37" r="6" fill="${c}" stroke="var(--rose-dark)" stroke-width="0.8"/>
+        </svg>`;
+    } else if(category === "Bracelets") {
+      return `
+        <svg width="56" height="70" viewBox="0 0 56 70">
+          <ellipse cx="28" cy="35" rx="19" ry="9" fill="none" stroke="var(--gold)" stroke-width="2"/>
+          <circle cx="16" cy="32" r="2.5" fill="${c}"/>
+          <circle cx="28" cy="35" r="3.5" fill="${c}"/>
+          <circle cx="40" cy="32" r="2.5" fill="${c}"/>
+        </svg>`;
+    } else {
+      return `
+        <svg width="56" height="70" viewBox="0 0 56 70">
+          <circle cx="28" cy="14" r="8" fill="none" stroke="var(--gold)" stroke-width="2"/>
+          <line x1="28" y1="22" x2="28" y2="38" stroke="var(--gold)" stroke-width="1.5"/>
+          <path d="M28 38 a12 14 0 1 0 0.1 0 z" fill="${c}" stroke="var(--rose-dark)" stroke-width="0.8"/>
+        </svg>`;
+    }
+  }
+
+  function waLink(productName){
+    const msg = encodeURIComponent(`Hi Sparklea! I'd like to order: ${productName}`);
+    return `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+  }
+
+  const chipRow = document.getElementById('chip-row');
+  chipRow.innerHTML = CATEGORIES.map((cat, i) => {
+    const count = cat === "All" ? PRODUCTS.length : PRODUCTS.filter(p => p.category === cat).length;
+    return `<button class="chip${i===0 ? ' active font-medium' : ' font-light'}" data-cat="${cat}">${cat} <span class="opacity-50 text-xs">(${count})</span></button>`;
+  }).join('');
+
+  const grid = document.getElementById('product-grid');
+  grid.innerHTML = PRODUCTS.map((p, idx) => `
+    <div class="card product-card rounded-2xl p-6 pt-8 flex flex-col items-center text-center reveal" data-cat="${p.category}" style="transition-delay:${(idx % 6) * 50}ms">
+      <div class="pin"></div>
+      <div class="thread"></div>
+      ${p.badge ? `<span class="new-badge">${p.badge}</span>` : ''}
+      <div class="photo-frame ${p.img ? 'skeleton' : ''} w-full mb-5" style="${p.img ? '' : `background:linear-gradient(160deg, #fff 40%, ${TONE_COLORS[p.tone] || '#f3e6ea'}15)`}">
+        ${p.img
+          ? `<img src="${p.img}" alt="${p.name}" loading="lazy" decoding="async" onload="this.classList.add('loaded'); this.closest('.photo-frame').classList.remove('skeleton');" onerror="this.closest('.photo-frame').innerHTML = '<div class=\\'fallback-icon\\'>${jewelryIconSVG(p.category, p.tone).replace(/"/g,'&quot;')}</div>'; this.closest('.photo-frame').classList.remove('skeleton');">`
+          : `<div class="fallback-icon">${jewelryIconSVG(p.category, p.tone)}</div>`
+        }
+      </div>
+      <h3 class="font-display text-xl tracking-wide font-medium" style="color:var(--plum)">${p.name}</h3>
+      <p class="text-[10px] uppercase tracking-[0.15em] mt-1 font-medium opacity-60" style="color:var(--gold)">${p.category}</p>
+      <p class="text-sm mt-2 font-medium" style="color:var(--rose)">${p.price}</p>
+      <a href="${waLink(p.name)}" target="_blank" rel="noopener"
+         class="whatsapp-btn mt-6 inline-flex items-center gap-2 text-[11px] uppercase tracking-widest px-5 py-2.5 rounded-full text-white font-medium"
+         style="background-color:#25D366">
+        Order via WhatsApp
+      </a>
+    </div>
+  `).join('');
+
+  chipRow.addEventListener('click', (e) => {
+    const btn = e.target.closest('.chip');
+    if(!btn) return;
+    chipRow.querySelectorAll('.chip').forEach(c => {
+      c.classList.remove('active', 'font-medium');
+      c.classList.add('font-light');
+    });
+    btn.classList.add('active', 'font-medium');
+    btn.classList.remove('font-light');
+    const cat = btn.dataset.cat;
+    document.querySelectorAll('.product-card').forEach(card => {
+      const match = cat === 'All' || card.dataset.cat === cat;
+      card.classList.toggle('filtered-out', !match);
+    });
+  });
+
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('reveal-in');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  const sparkleField = document.getElementById('sparkle-field');
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if(!ticking){
+      window.requestAnimationFrame(() => {
+        sparkleField.style.transform = `translateY(${window.scrollY * 0.10}px)`;
+        ticking = false;
+      });
+      ticking = true;
+    }
+  });
+
+  const menuToggle = document.getElementById('menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  let menuOpen = false;
+  menuToggle.addEventListener('click', () => {
+    menuOpen = !menuOpen;
+    mobileMenu.style.maxHeight = menuOpen ? '220px' : '0px';
+    mobileMenu.style.opacity = menuOpen ? '1' : '0';
+  });
+</script>
+
+</body>
+</html>
